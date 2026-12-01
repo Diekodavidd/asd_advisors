@@ -11,3 +11,83 @@
   .insights { grid-template-columns: 1fr; }
   .insights__controls { justify-content: flex-start; }
 }
+
+.priority-card {
+  flex: 0 0 clamp(245px, 27vw, 330px);
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  background: var(--cream);
+  border: 1px solid rgba(16, 24, 43, 0.09);
+  scroll-snap-align: start;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.priority-card:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.priority-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.priority-card__icon {
+  font-size: 27px;
+  color: var(--gold);
+}
+
+.priority-card__top span {
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.priority-card__bottom {
+  position: relative;
+  padding-top: 55px;
+}
+
+.priority-card__bottom h3 {
+  max-width: 250px;
+  margin: 0 0 14px;
+  font-family: 'Gilda Display', serif;
+  font-size: clamp(25px, 2.2vw, 32px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.priority-card__bottom p {
+  max-width: 260px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  transition: color 0.35s ease;
+}
+
+.priority-card:hover .priority-card__bottom p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.priority-card__number {
+  display: block;
+  margin-top: 25px;
+  font-family: 'Gilda Display', serif;
+  font-size: 13px;
+  color: var(--gold);
+}
+
+@media (max-width: 600px) {
+  .priority-card {
+    flex-basis: 78vw;
+    min-height: 310px;
+    padding: 24px;
+  }
+}

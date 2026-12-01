@@ -38,7 +38,7 @@ export const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
-  { label: 'Insights', to: '/insights' },
+  // { label: 'Insights', to: '/insights' },
   { label: 'Industries', to: '/industries' },
   { label: 'Careers', to: '/careers' },
 ];

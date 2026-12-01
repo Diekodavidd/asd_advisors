@@ -14,8 +14,6 @@ import Services from './pages/Services';
 import BusinessGrowthStrategy from './pages/BusinessGrowthStrategy';
 import BusinessGrowthStrategyAlt from './pages/BusinessGrowthStrategyAlt';
 import Industries from './pages/Industries';
-import Insights from './pages/Insights';
-import Article from './pages/Article';
 import Careers from './pages/Careers';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
@@ -35,11 +33,6 @@ const ROUTES = [
     element: <BusinessGrowthStrategyAlt />,
   },
   { path: '/industries', element: <Industries /> },
-  { path: '/insights', element: <Insights /> },
- {
-  path: '/insights/:slug',
-  element: <Article />,
-},
   { path: '/careers', element: <Careers /> },
   { path: '/contact', element: <Contact /> },
   { path: '/privacy', element: <Privacy /> },
@@ -49,15 +42,10 @@ const ROUTES = [
 export default function App() {
   const location = useLocation();
 
- const isNotFound = !ROUTES.some((route) => {
-  if (route.path === location.pathname) return true;
+  const isNotFound = !ROUTES.some(
+    (route) => route.path === location.pathname
+  );
 
-  if (route.path === '/insights/:slug') {
-    return /^\/insights\/[^/]+\/?$/.test(location.pathname);
-  }
-
-  return false;
-});
   return (
     <MotionConfig reducedMotion="user">
       <ScrollManager />
